@@ -76,9 +76,11 @@ cd /d D:\homework\yuyin\hw26_smart_home
 python app\demo.py
 ```
 
-或双击 `run_demo.bat`。包内 `samples/` 有十条公开验证集音频，可不下载数据集直接试用。浏览器访问提示的本地地址（默认 `http://127.0.0.1:7860`），可麦克风录音或上传 wav，界面会同时给出 SVM 与小型 CNN 的类别和置信度。
+或双击 `run_demo.bat`。浏览器打开 `http://127.0.0.1:7860`。当前界面为中文「智能家居语音实验控制台」：可录音、上传或点选 `samples/` 中十条公开验证集音频，主结果来自小型 CNN，并与 SVM 对照；右侧家居面板仅为**模拟**，不控制真实设备。空输入与静音仍按原逻辑处理。实验指标与说明在「实验说明」页，首页不放报告正文。
 
 演示不依赖完整数据集，只需 `models/svm_best.joblib` 与 `models/cnn_best.pt`。
+
+若需恢复改版前的默认 Gradio 页面，见 `app/legacy/README.md`，或将 `app/legacy/demo_gradio_default.py` 复制回 `app/demo.py` 后重新启动。
 
 ## 数据与划分
 
