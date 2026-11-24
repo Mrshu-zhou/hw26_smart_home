@@ -68,19 +68,28 @@ python -m src.train_cnn --resume
 
 提交包中已包含训练好的权重、评估图表与报告草稿。若只想启动演示、不重新训练，可跳过下载与训练，直接看下一节。重新训练前请确认数据已按官方列表划分。
 
-## 启动演示
+## 启动演示（独立网页，不是 Gradio 换肤）
 
 ```bat
 cd /d D:\homework\yuyin\hw26_smart_home
-.venv\Scripts\activate
-python app\demo.py
+.venv\Scripts\python.exe app\demo.py
 ```
 
-或双击 `run_demo.bat`。浏览器打开 `http://127.0.0.1:7860`。当前界面为中文「智能家居语音实验控制台」：可录音、上传或点选 `samples/` 中十条公开验证集音频，主结果来自小型 CNN，并与 SVM 对照；右侧家居面板仅为**模拟**，不控制真实设备。空输入与静音仍按原逻辑处理。实验指标与说明在「实验说明」页，首页不放报告正文。
+或双击 `run_demo.bat`。打开 `http://127.0.0.1:7860`。
 
-演示不依赖完整数据集，只需 `models/svm_best.joblib` 与 `models/cnn_best.pt`。
+- 原生 HTML/CSS/JavaScript 工作台，FastAPI 直接调用 `src.predict`，无需 npm 或 React 构建。
+- 中文录音按钮：浏览器 WebAudio 采集并生成单声道 PCM WAV，不依赖 ffmpeg。浏览器需允许 localhost 麦克风权限；拒绝授权时仍可上传或点公开样本。
+- 拖入/选择 WAV（≤2MB、≤8秒、8–96kHz、单/双声道），上传或结束录音后自动识别。超长现场录音只选能量最高的连续1秒；这只是现场输入整理，不改动正式数据或测试协议。
+- 十条公开验证集样本点击即识别。主结果、CNN/SVM Top3紧邻展示，完整10类概率折叠；波形和Mel图在“实验记录”页按当前真实输入绘制。
+- SVG客厅根据CNN主预测演示灯光、窗帘或移动；**模拟，不控制真实设备**。无关词不能可靠拒识，置信度不构成安全控制保证。
+- 后端只接受RIFF/WAVE，检查大小、采样率、声道、时长与非有限值；文件内存解码、不执行外部命令，UploadFile在finally关闭。上传不保留副本；浏览器临时ObjectURL换音频/关闭页面时释放。
+- 本地监听，不开放公网分享；模型无需完整数据集即可运行。
 
-若需恢复改版前的默认 Gradio 页面，见 `app/legacy/README.md`，或将 `app/legacy/demo_gradio_default.py` 复制回 `app/demo.py` 后重新启动。
+HTTP验收：启动网页后运行 `.venv\Scripts\python.exe tools\verify_web.py`。该脚本只测公开验证样本，不重评测试集。结果写入 `results/ui/custom_web_windows_api.json`。
+
+主要文件：`app/server.py`（HTTP/校验/推理）、`app/web/index.html`、`app/web/style.css`、`app/web/app.js`。JSON接口为 `GET /api/status`、`POST /api/predict`（multipart字段file）、`POST /api/samples/{word}/predict`。
+
+旧Gradio页面与样式保留于 `app/legacy/gradio_console/`，默认Gradio基线保留于 `app/legacy/demo_gradio_default.py`；独立备份及Git回滚说明见 `app/legacy/README.md`。旧版Gradio Client接口不是新JSON接口，验收请使用 `tools/verify_web.py`。
 
 ## 数据与划分
 
@@ -132,7 +141,7 @@ hw26_smart_home/
   run_all.py
   run_demo.bat
   src/                 下载、划分、特征、训练、评估
-  app/demo.py          Gradio 演示
+  app/demo.py          自定义网页演示
   models/              训练好的 SVM / CNN 权重与训练日志
   results/             指标、混淆矩阵、训练曲线、时频图、错误案例
   reports/             实验报告草稿
@@ -149,7 +158,7 @@ hw26_smart_home/
 | librosa / soundfile | 读音频、MFCC、Mel 谱与绘图 | 调用库函数，未复制示例工程 |
 | scikit-learn | SVM、标准化、指标 | 超参数网格与训练流程自行设计 |
 | PyTorch | 小型 CNN 实现与训练循环 | 网络结构为作业中设计的 3 层卷积，非预训练大模型 |
-| Gradio | 演示界面 | 自行接入本项目的推理代码 |
+| FastAPI / 原生网页 | 演示界面 | 自行接入本项目的推理代码 |
 
 ## AI 使用声明
 

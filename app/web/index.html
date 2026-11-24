@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>语音控制实验室</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<svg class="svg-defs" aria-hidden="true"><defs>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+</defs></svg>
+<div class="page">
+<header class="topbar"><a class="identity" href="/" aria-label="语音控制实验室首页"><span class="brand-icon"><svg><use href="#i-wave"/></svg></span><strong>语音控制实验室</strong></a><span class="course">语音信号处理 <span class="separator">/</span> 课程实践 26</span><div class="connection"><span id="connectionDot" class="dot"></span><span id="connectionText">正在加载模型</span></div></header>
+<main>
+<section class="intro"><div><h1>智能家居语音指令识别</h1><p>录入一条英文指令，对照模型判断与模拟家居动作。</p></div><nav class="tabs" aria-label="页面视图"><button class="active" id="consoleTab" aria-selected="true">识别工作台</button><button id="experimentTab" aria-selected="false">实验记录</button></nav></section>
+<section id="consoleView" class="workspace">
+<div class="input-column">
+<section class="input-panel panel" aria-labelledby="inputTitle"><div class="panel-heading"><h2 id="inputTitle">给它一条语音指令</h2><span class="small-label">约 1 秒 · 英文</span></div>
+<div class="capture" id="capture"><div class="capture-icon"><svg><use href="#i-mic"/></svg></div><h3 id="captureTitle">现在，试着说 “on”</h3><p id="captureHint">打开麦克风，清晰地说一个单词。</p><button id="recordButton" class="record-button"><svg><use href="#i-mic"/></svg><span id="recordLabel">开始录音</span><span id="recordTimer" hidden>0.0 s</span></button><span class="record-help">再次点击结束 · 最长录制 5 秒</span></div>
+<div class="or"><span>也可以使用本地音频</span></div>
+<label class="dropzone" id="dropzone" for="fileInput" tabindex="0"><span class="upload-icon"><svg><use href="#i-upload"/></svg></span><span><strong>拖入 WAV 文件，或点击上传</strong><small>最长 8 秒，最大 2 MB</small></span><svg class="trailing"><use href="#i-arrow"/></svg></label><input id="fileInput" type="file" accept=".wav,audio/wav" hidden>
+<div id="audioReview" class="audio-review" hidden><audio id="audioPlayer" controls preload="metadata"></audio></div>
+<p class="notice" id="notice" role="status" aria-live="polite">上传或结束录音后，会自动开始识别。</p>
+</section>
+<section class="samples-panel" aria-labelledby="samplesTitle"><div class="panel-heading"><h2 id="samplesTitle">试用公开样本</h2><span class="small-label">点击即识别</span></div><div class="sample-grid" id="sampleGrid"></div><p class="sample-note">Speech Commands 公开验证集，非现场录音。<br>仅支持这 10 个英文指令，不支持连续对话。</p></section>
+</div>
+<div class="output-column">
+<section class="result-panel panel" id="resultPanel" aria-live="polite"><div class="result-heading"><span class="section-label">识别结果</span><span class="state-tag" id="resultState">准备就绪</span></div><div class="verdict-line"><div><h2 id="actionTitle">等待第一条指令</h2><div class="word-line"><span id="resultWord">声音 → 单词 → 动作</span><span id="resultModel">小型 CNN 为主结果</span></div></div><div class="confidence" id="confidenceBlock" hidden><strong id="confidenceValue">—</strong><span>模型置信度</span></div></div>
+<div class="scene-wrap"><div class="scene-top"><span>家居动作预览</span><span class="simulation"><span></span>仅模拟，不控制真实设备</span></div>
+<svg id="homeScene" viewBox="0 0 740 270" role="img" aria-label="模拟客厅，识别后根据指令改变灯光、窗帘或移动方向">
+<defs><pattern id="curtainLines" width="13" height="8" patternUnits="userSpaceOnUse"><path d="M6 0v8" stroke="#b8c4c6" stroke-width="1"/></pattern><radialGradient id="lampGlow"><stop stop-color="#f6d58a" stop-opacity=".65"/><stop offset="1" stop-color="#f6d58a" stop-opacity="0"/></radialGradient></defs>
+<path d="M40 224h660" stroke="#d9dbd5" stroke-width="1"/>
+<path d="M85 225V43h570v182" fill="#f1f1eb" stroke="#d9dcd6"/>
+<path d="M85 201h570" stroke="#e2e4dc"/>
+<!-- 窗与窗帘 -->
+<rect x="465" y="58" width="145" height="119" rx="2" fill="#dde8e8" stroke="#a5b9bd"/>
+<path d="m466 148 50-28 40 15 53-27v68H466z" fill="#ccdcd9"/>
+<path d="M538 59v117m-73-59h145" stroke="#a5b9bd" stroke-width="2"/>
+<rect id="curtainFabric" x="462" y="56" width="151" height="66" fill="#d4dcda"/>
+<rect id="curtainTexture" x="462" y="56" width="151" height="66" fill="url(#curtainLines)"/>
+<path id="curtainHem" d="M462 122h151" stroke="#96abaa" stroke-width="2"/>
+<path d="M455 54h166" stroke="#718989" stroke-width="3" stroke-linecap="round"/>
+<!-- 灯光 -->
+<ellipse id="lightGlow" cx="180" cy="144" rx="90" ry="88" fill="url(#lampGlow)" opacity="0"/>
+<path d="M176 122v100m-24 0h48" fill="none" stroke="#87908a" stroke-width="3" stroke-linecap="round"/>
+<path id="lampShade" d="m150 72-12 51h78l-13-51z" fill="#dedccf" stroke="#a5a69b"/>
+<ellipse id="bulb" cx="177" cy="122" rx="30" ry="4" fill="#cccbbd"/>
+<!-- 沙发 -->
+<rect x="239" y="123" width="191" height="78" rx="12" fill="#bfcac5" stroke="#9baea6"/>
+<path d="M335 125v59" stroke="#9daea5"/>
+<rect x="226" y="163" width="218" height="43" rx="8" fill="#a9bcb2" stroke="#8ca698"/>
+<rect x="222" y="143" width="23" height="58" rx="9" fill="#bac9c0" stroke="#97afa0"/>
+<rect x="423" y="143" width="23" height="58" rx="9" fill="#bac9c0" stroke="#97afa0"/>
+<path d="M245 206v15m177-15v15" stroke="#8a9388" stroke-width="4"/>
+<path d="m255 143 26-5 9 34-27 4z" fill="#e1dfcf" stroke="#c2c1ae"/>
+<!-- 装饰与桌几 -->
+<rect x="274" y="64" width="62" height="40" fill="#fafaf4" stroke="#bfc7bd"/>
+<circle cx="292" cy="77" r="6" fill="#b9c7bc"/>
+<path d="m280 95 15-12 13 7 12-8 10 13z" fill="#d1d7c7"/>
+<ellipse cx="330" cy="230" rx="134" ry="11" fill="#e5e5dc"/>
+<path d="m302 218-3 22m66-22 3 22" stroke="#9ca79b" stroke-width="3"/>
+<ellipse cx="333" cy="214" rx="58" ry="10" fill="#d6cbb6" stroke="#c0b69f"/>
+<path d="M323 193h17l-2 18h-13z" fill="#c6c6b8"/>
+<path d="M331 194v-18m0 6-9-8m9 14 9-12" stroke="#839b87" fill="none" stroke-width="2"/>
+<!-- 植物 -->
+<path d="M578 202h29l-5 21h-20z" fill="#c9c0ad"/>
+<path d="M592 203v-43" stroke="#819584" stroke-width="2"/>
+<path d="M592 182c-23-2-22-22-17-26 16 1 17 13 17 26m1 10c22-5 24-23 18-27-16 1-18 15-18 27" fill="#9daf9b"/>
+<!-- 模拟移动设备 -->
+<g id="robot" transform="translate(493 225)"><ellipse cy="6" rx="24" ry="6" fill="#d9ded6"/><ellipse cy="0" rx="23" ry="9" fill="#d7e0da" stroke="#8ba294"/><path d="M-16 3h32" stroke="#8ba294"/><circle cx="1" cy="-2" r="3" fill="#839e93"/></g>
+<g id="motionMark" opacity="0" stroke="#42867d" fill="none" stroke-width="2"><path d="M520 233h32m-7-5 7 5-7 5"/></g>
+</svg>
+<div class="scene-caption"><span id="sceneCaption">识别后，这里的灯光、窗帘或移动方向会作出对应演示。</span><span id="sceneCommand" class="scene-command">等待输入</span></div></div>
+</section>
+<section class="comparison" aria-labelledby="compareTitle"><div class="compare-heading"><h2 id="compareTitle">同一段声音，两种判断</h2><span class="small-label">概率不能作为安全控制依据</span></div><div class="model-grid"><article class="model-card"><header><h3><span class="model-dot cnn"></span>小型 CNN <span>主模型</span></h3><span class="model-feature">时频结构</span></header><div class="model-prediction" id="cnnPrediction">等待识别 <span>使用对数 Mel 频谱</span></div><div id="cnnTop" class="top-three"><p class="model-idle">保留声音随时间变化的细节。</p></div></article><article class="model-card"><header><h3><span class="model-dot svm"></span>SVM <span>对照模型</span></h3><span class="model-feature">统计特征</span></header><div class="model-prediction" id="svmPrediction">等待识别 <span>使用 MFCC 统计向量</span></div><div id="svmTop" class="top-three"><p class="model-idle">把一段声音概括为固定长度向量。</p></div></article></div><details id="allClasses" class="all-classes"><summary>查看完整 10 类概率 <span>识别后显示</span></summary><div id="fullProbabilities" class="full-probabilities"><p>先选择样本或录制一条指令。</p></div></details></section>
+</div>
+</section>
+<section id="experimentView" class="experiment" hidden><div class="experiment-intro"><h2>实验结果，独立于这次演示。</h2><p>以下数字从项目已冻结的测试结果读取，不会随着页面操作重新训练或评估。</p></div><div class="experiment-grid"><section class="panel metrics-panel"><div class="panel-heading"><h2>独立测试集</h2><span class="small-label">4,074 条 · 说话人无交叠</span></div><table><thead><tr><th>模型</th><th>准确率</th><th>Macro-F1</th></tr></thead><tbody id="metricRows"></tbody></table><p>官方 validation / testing 列表划分。测试集仅评估一次，不用于调参；种子固定为 42。</p><p>闭集识别：除明显静音外，无关词也可能被分入十类。CNN 概率未经校准，不代表现实控制可靠性。</p></section><section class="panel analysis-panel"><div class="panel-heading"><h2>当前音频的时频分析</h2><span id="analysisMeta" class="small-label">尚无音频</span></div><div id="analysisEmpty" class="analysis-empty"><svg><use href="#i-wave"/></svg><p>完成一次识别后，在这里查看波形与 Mel 频谱。</p></div><div id="analysisCharts" hidden><h3>波形峰值包络 · 1 秒</h3><canvas id="waveCanvas" width="900" height="150" aria-label="真实音频波形峰值包络"></canvas><h3>对数 Mel 频谱 · 40 × 101</h3><canvas id="melCanvas" width="808" height="240" aria-label="当前输入对数Mel频谱"></canvas></div></section></div><aside class="research-note"><h3>公开样本与复现材料</h3><p>演示音频来自 Speech Commands v0.02 验证集，来源与许可证见 samples/。完整方法、训练参数、混淆矩阵和报告草稿保存在项目 reports/ 与 results/ 中。代码与文稿由 AI 协助生成，尚待组员独立复核修改；请遵守课程 AI 使用规定。</p></aside></section>
+</main><footer><span>基于语音特征的智能家居语音指令识别</span><span>周俊毅 24001360412 <i>/</i> 董佳宝 24001360409</span></footer>
+</div><script src="/static/app.js" defer></script></body></html>

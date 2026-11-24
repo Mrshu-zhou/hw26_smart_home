@@ -1,0 +1,170 @@
+{
+  "time_Asia_Shanghai": "2026-11-24T18:40:37.559098+08:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "url": "http://127.0.0.1:7860",
+  "status": {
+    "ready": true,
+    "commands": [
+      {
+        "word": "on",
+        "action": "开启照明"
+      },
+      {
+        "word": "off",
+        "action": "关闭照明"
+      },
+      {
+        "word": "yes",
+        "action": "确认操作"
+      },
+      {
+        "word": "no",
+        "action": "取消操作"
+      },
+      {
+        "word": "up",
+        "action": "升起窗帘"
+      },
+      {
+        "word": "down",
+        "action": "放下窗帘"
+      },
+      {
+        "word": "stop",
+        "action": "停止移动"
+      },
+      {
+        "word": "go",
+        "action": "开始移动"
+      },
+      {
+        "word": "left",
+        "action": "向左移动"
+      },
+      {
+        "word": "right",
+        "action": "向右移动"
+      }
+    ],
+    "models": {
+      "svm": {
+        "accuracy": 0.7731958762886598,
+        "macro_f1": 0.772628878743695
+      },
+      "cnn": {
+        "accuracy": 0.9432989690721649,
+        "macro_f1": 0.9432548183300318
+      }
+    },
+    "n_test": 4074,
+    "sample_rate": 16000,
+    "simulation_only": true
+  },
+  "samples": [
+    {
+      "sample": "on",
+      "prediction": "on",
+      "confidence": 0.9900931715965271
+    },
+    {
+      "sample": "off",
+      "prediction": "off",
+      "confidence": 0.9990297555923462
+    },
+    {
+      "sample": "yes",
+      "prediction": "yes",
+      "confidence": 0.9912699460983276
+    },
+    {
+      "sample": "no",
+      "prediction": "no",
+      "confidence": 0.9776881337165833
+    },
+    {
+      "sample": "up",
+      "prediction": "up",
+      "confidence": 0.9839314818382263
+    },
+    {
+      "sample": "down",
+      "prediction": "down",
+      "confidence": 0.9625278115272522
+    },
+    {
+      "sample": "stop",
+      "prediction": "stop",
+      "confidence": 0.9996023774147034
+    },
+    {
+      "sample": "go",
+      "prediction": "go",
+      "confidence": 0.9993544220924377
+    },
+    {
+      "sample": "left",
+      "prediction": "left",
+      "confidence": 0.9996572732925415
+    },
+    {
+      "sample": "right",
+      "prediction": "right",
+      "confidence": 0.9978658556938171
+    }
+  ],
+  "upload_prediction": {
+    "word": "on",
+    "action": "开启照明",
+    "confidence": 0.9900931715965271,
+    "probabilities": [
+      {
+        "word": "on",
+        "probability": 0.9900931715965271
+      },
+      {
+        "word": "off",
+        "probability": 0.006932630203664303
+      },
+      {
+        "word": "up",
+        "probability": 0.001891682157292962
+      },
+      {
+        "word": "right",
+        "probability": 0.000562072906177491
+      },
+      {
+        "word": "go",
+        "probability": 0.00031860292074270546
+      },
+      {
+        "word": "down",
+        "probability": 0.00019208744924981147
+      },
+      {
+        "word": "no",
+        "probability": 5.346775196812814e-06
+      },
+      {
+        "word": "left",
+        "probability": 4.19444313592976e-06
+      },
+      {
+        "word": "stop",
+        "probability": 1.7783601435894525e-07
+      },
+      {
+        "word": "yes",
+        "probability": 1.6313765627273824e-07
+      }
+    ]
+  },
+  "silence_status": 422,
+  "invalid_format_status": 415,
+  "oversized_status": 413,
+  "missing_file_status": 422,
+  "long_clip_offset": 1.0,
+  "long_clip_prediction": "on",
+  "frozen_models_verified": true,
+  "browser_visual_review": "待主控使用真实浏览器验收，不作已通过声明"
+}
