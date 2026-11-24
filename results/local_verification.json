@@ -1,0 +1,174 @@
+{
+  "verified_at_Asia_Shanghai": "2026-11-24T09:44:24.573973+08:00",
+  "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+  "executable": "D:\\homework\\yuyin\\hw26_smart_home\\.venv\\Scripts\\python.exe",
+  "versions": {
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "sklearn": "1.9.1",
+    "librosa": "1.0.1",
+    "gradio": "6.32.0"
+  },
+  "model_loading": true,
+  "public_validation_demo_samples": [
+    {
+      "sample": "samples/on.wav",
+      "source_split": "validation",
+      "headline": "on（CNN 99.0%）",
+      "cnn": "on"
+    },
+    {
+      "sample": "samples/off.wav",
+      "source_split": "validation",
+      "headline": "off（CNN 99.9%）",
+      "cnn": "off"
+    },
+    {
+      "sample": "samples/yes.wav",
+      "source_split": "validation",
+      "headline": "yes（CNN 99.1%）",
+      "cnn": "yes"
+    },
+    {
+      "sample": "samples/no.wav",
+      "source_split": "validation",
+      "headline": "no（CNN 97.8%）",
+      "cnn": "no"
+    },
+    {
+      "sample": "samples/up.wav",
+      "source_split": "validation",
+      "headline": "up（CNN 98.4%）",
+      "cnn": "up"
+    },
+    {
+      "sample": "samples/down.wav",
+      "source_split": "validation",
+      "headline": "down（CNN 96.3%）",
+      "cnn": "down"
+    },
+    {
+      "sample": "samples/stop.wav",
+      "source_split": "validation",
+      "headline": "stop（CNN 100.0%）",
+      "cnn": "stop"
+    },
+    {
+      "sample": "samples/go.wav",
+      "source_split": "validation",
+      "headline": "go（CNN 99.9%）",
+      "cnn": "go"
+    },
+    {
+      "sample": "samples/left.wav",
+      "source_split": "validation",
+      "headline": "left（CNN 100.0%）",
+      "cnn": "left"
+    },
+    {
+      "sample": "samples/right.wav",
+      "source_split": "validation",
+      "headline": "right（CNN 99.8%）",
+      "cnn": "right"
+    }
+  ],
+  "note": "仅演示验证样本，不是正式独立测试，未用于调参",
+  "empty_input_ok": true,
+  "http_api_on_response": [
+    "on（CNN 99.0%）",
+    "SVM（linear, C=10.0）：**on**　置信度 29.4%\n\n小型 CNN：**on**　置信度 99.0%",
+    {
+      "label": "on",
+      "confidences": [
+        {
+          "label": "on",
+          "confidence": 0.2941093955264839
+        },
+        {
+          "label": "down",
+          "confidence": 0.16408907570383743
+        },
+        {
+          "label": "no",
+          "confidence": 0.1375401624236019
+        },
+        {
+          "label": "go",
+          "confidence": 0.13050266148947254
+        },
+        {
+          "label": "stop",
+          "confidence": 0.10084549612565384
+        },
+        {
+          "label": "off",
+          "confidence": 0.0719188719825918
+        },
+        {
+          "label": "left",
+          "confidence": 0.04119332542362025
+        },
+        {
+          "label": "up",
+          "confidence": 0.03268542514266646
+        },
+        {
+          "label": "right",
+          "confidence": 0.023661860926853538
+        },
+        {
+          "label": "yes",
+          "confidence": 0.0034537252552184253
+        }
+      ]
+    },
+    {
+      "label": "on",
+      "confidences": [
+        {
+          "label": "on",
+          "confidence": 0.9900931715965271
+        },
+        {
+          "label": "off",
+          "confidence": 0.006932630203664303
+        },
+        {
+          "label": "up",
+          "confidence": 0.001891682157292962
+        },
+        {
+          "label": "right",
+          "confidence": 0.000562072906177491
+        },
+        {
+          "label": "go",
+          "confidence": 0.00031860292074270546
+        },
+        {
+          "label": "down",
+          "confidence": 0.00019208744924981147
+        },
+        {
+          "label": "no",
+          "confidence": 5.346775196812814e-06
+        },
+        {
+          "label": "left",
+          "confidence": 4.19444313592976e-06
+        },
+        {
+          "label": "stop",
+          "confidence": 1.7783601435894525e-07
+        },
+        {
+          "label": "yes",
+          "confidence": 1.6313765627273824e-07
+        }
+      ]
+    }
+  ],
+  "http_url": "http://127.0.0.1:7860",
+  "gui_screenshots": "尚未采集，不伪造",
+  "microphone_live_test": "待组员实际录音验证"
+}

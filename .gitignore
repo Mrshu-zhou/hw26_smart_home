@@ -1,0 +1,27 @@
+# 环境与缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+.tmp/
+
+# 原始 Speech Commands 数据包与解压数据、特征缓存、演示临时音频
+data/speech_commands_v0.02/
+data/*.tar.gz
+data/speech_commands_v0.02.tar.gz
+data/cache/
+
+# 默认忽略 wav，但保留公开演示样本
+*.wav
+!samples/*.wav
+
+# Gradio 运行时
+flagged/

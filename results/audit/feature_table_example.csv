@@ -1,0 +1,11 @@
+rel_path,label,label_id,speaker,split,filename,svm_dim,cnn_shape
+down/00176480_nohash_0.wav,down,5,00176480,train,00176480_nohash_0.wav,240,1x40x101
+down/004ae714_nohash_0.wav,down,5,004ae714,train,004ae714_nohash_0.wav,240,1x40x101
+down/00b01445_nohash_0.wav,down,5,00b01445,train,00b01445_nohash_0.wav,240,1x40x101
+down/00b01445_nohash_1.wav,down,5,00b01445,train,00b01445_nohash_1.wav,240,1x40x101
+down/00f0204f_nohash_0.wav,down,5,00f0204f,train,00f0204f_nohash_0.wav,240,1x40x101
+down/012187a4_nohash_0.wav,down,5,012187a4,train,012187a4_nohash_0.wav,240,1x40x101
+down/012187a4_nohash_1.wav,down,5,012187a4,train,012187a4_nohash_1.wav,240,1x40x101
+down/0132a06d_nohash_0.wav,down,5,0132a06d,train,0132a06d_nohash_0.wav,240,1x40x101
+down/0132a06d_nohash_1.wav,down,5,0132a06d,train,0132a06d_nohash_1.wav,240,1x40x101
+down/0132a06d_nohash_2.wav,down,5,0132a06d,train,0132a06d_nohash_2.wav,240,1x40x101

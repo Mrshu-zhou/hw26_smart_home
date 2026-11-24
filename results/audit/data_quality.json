@@ -1,0 +1,19 @@
+{
+  "n_files": 38546,
+  "bad_files": [],
+  "sample_rates": {
+    "16000": 38546
+  },
+  "channels": {
+    "1": 38546
+  },
+  "duration_min": 0.298625,
+  "duration_max": 1.0,
+  "shorter_than_1s": 3571,
+  "svm_train_finite": true,
+  "logmel_train_finite": true,
+  "svm_val_finite": true,
+  "logmel_val_finite": true,
+  "svm_test_finite": true,
+  "logmel_test_finite": true
+}

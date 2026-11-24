@@ -1,0 +1,10 @@
+on	on/004ae714_nohash_0.wav
+off	off/00176480_nohash_0.wav
+yes	yes/004ae714_nohash_0.wav
+no	no/012c8314_nohash_0.wav
+up	up/004ae714_nohash_0.wav
+down	down/00176480_nohash_0.wav
+stop	stop/004ae714_nohash_0.wav
+go	go/004ae714_nohash_0.wav
+left	left/00176480_nohash_0.wav
+right	right/00b01445_nohash_0.wav

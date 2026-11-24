@@ -1,0 +1,62 @@
+[
+  {
+    "file": "on.wav",
+    "source": "on/060cd039_nohash_0.wav",
+    "split": "validation",
+    "speaker": "060cd039"
+  },
+  {
+    "file": "off.wav",
+    "source": "off/026290a7_nohash_0.wav",
+    "split": "validation",
+    "speaker": "026290a7"
+  },
+  {
+    "file": "yes.wav",
+    "source": "yes/026290a7_nohash_0.wav",
+    "split": "validation",
+    "speaker": "026290a7"
+  },
+  {
+    "file": "no.wav",
+    "source": "no/026290a7_nohash_0.wav",
+    "split": "validation",
+    "speaker": "026290a7"
+  },
+  {
+    "file": "up.wav",
+    "source": "up/026290a7_nohash_0.wav",
+    "split": "validation",
+    "speaker": "026290a7"
+  },
+  {
+    "file": "down.wav",
+    "source": "down/067f61e2_nohash_0.wav",
+    "split": "validation",
+    "speaker": "067f61e2"
+  },
+  {
+    "file": "stop.wav",
+    "source": "stop/026290a7_nohash_0.wav",
+    "split": "validation",
+    "speaker": "026290a7"
+  },
+  {
+    "file": "go.wav",
+    "source": "go/026290a7_nohash_0.wav",
+    "split": "validation",
+    "speaker": "026290a7"
+  },
+  {
+    "file": "left.wav",
+    "source": "left/026290a7_nohash_0.wav",
+    "split": "validation",
+    "speaker": "026290a7"
+  },
+  {
+    "file": "right.wav",
+    "source": "right/060cd039_nohash_0.wav",
+    "split": "validation",
+    "speaker": "060cd039"
+  }
+]

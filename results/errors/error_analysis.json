@@ -1,0 +1,404 @@
+{
+  "SVM": {
+    "n_test": 4074,
+    "n_errors": 924,
+    "error_rate": 0.2268041237113402,
+    "top_pairs": [
+      {
+        "model": "SVM",
+        "true": "down",
+        "pred": "no",
+        "count": 41
+      },
+      {
+        "model": "SVM",
+        "true": "down",
+        "pred": "go",
+        "count": 38
+      },
+      {
+        "model": "SVM",
+        "true": "go",
+        "pred": "no",
+        "count": 38
+      },
+      {
+        "model": "SVM",
+        "true": "no",
+        "pred": "go",
+        "count": 34
+      },
+      {
+        "model": "SVM",
+        "true": "left",
+        "pred": "right",
+        "count": 32
+      },
+      {
+        "model": "SVM",
+        "true": "right",
+        "pred": "left",
+        "count": 29
+      },
+      {
+        "model": "SVM",
+        "true": "no",
+        "pred": "down",
+        "count": 28
+      },
+      {
+        "model": "SVM",
+        "true": "go",
+        "pred": "down",
+        "count": 26
+      },
+      {
+        "model": "SVM",
+        "true": "on",
+        "pred": "go",
+        "count": 26
+      },
+      {
+        "model": "SVM",
+        "true": "off",
+        "pred": "up",
+        "count": 25
+      }
+    ],
+    "cases": [
+      {
+        "index": 121,
+        "rel_path": "down/5f01c798_nohash_0.wav",
+        "speaker": "5f01c798",
+        "true": "down",
+        "pred": "no",
+        "confidence": 0.32574592174124745,
+        "true_prob": 0.21375676358891016,
+        "comment": "down 与 no 都含鼻音/后元音，发音含糊时谱峰接近。",
+        "figure": "results/errors/svm/01_down_as_no.png"
+      },
+      {
+        "index": 375,
+        "rel_path": "down/e49428d9_nohash_4.wav",
+        "speaker": "e49428d9",
+        "true": "down",
+        "pred": "no",
+        "confidence": 0.8833913330468642,
+        "true_prob": 0.012773031284750968,
+        "comment": "down 与 no 都含鼻音/后元音，发音含糊时谱峰接近。",
+        "figure": "results/errors/svm/02_down_as_no.png"
+      },
+      {
+        "index": 106,
+        "rel_path": "down/5744b6a7_nohash_1.wav",
+        "speaker": "5744b6a7",
+        "true": "down",
+        "pred": "go",
+        "confidence": 0.26735079570085657,
+        "true_prob": 0.0846167503450163,
+        "comment": "最高类概率偏低，属于边界样本，波形可能过短、过弱或含较多噪声。",
+        "figure": "results/errors/svm/03_down_as_go.png"
+      },
+      {
+        "index": 127,
+        "rel_path": "down/63f7a489_nohash_1.wav",
+        "speaker": "63f7a489",
+        "true": "down",
+        "pred": "go",
+        "confidence": 0.9340700616720241,
+        "true_prob": 0.01192743432496841,
+        "comment": "模型以较高置信度判错，可能是口音、截幅或指令本身发音接近导致的系统性混淆。",
+        "figure": "results/errors/svm/04_down_as_go.png"
+      },
+      {
+        "index": 444,
+        "rel_path": "go/1f3bece8_nohash_0.wav",
+        "speaker": "1f3bece8",
+        "true": "go",
+        "pred": "no",
+        "confidence": 0.2876596863025445,
+        "true_prob": 0.043406392878179205,
+        "comment": "go 与 no 同为后元音、辅音时长较短，低能量或截幅时易混。",
+        "figure": "results/errors/svm/05_go_as_no.png"
+      },
+      {
+        "index": 802,
+        "rel_path": "go/fb7eb481_nohash_1.wav",
+        "speaker": "fb7eb481",
+        "true": "go",
+        "pred": "no",
+        "confidence": 0.7856886095424168,
+        "true_prob": 0.13990355764560314,
+        "comment": "go 与 no 同为后元音、辅音时长较短，低能量或截幅时易混。",
+        "figure": "results/errors/svm/06_go_as_no.png"
+      },
+      {
+        "index": 1426,
+        "rel_path": "no/91b03183_nohash_0.wav",
+        "speaker": "91b03183",
+        "true": "no",
+        "pred": "go",
+        "confidence": 0.26559499569875744,
+        "true_prob": 0.19302681162502783,
+        "comment": "no 与 go 的摩擦/爆破段不明显时，谱形接近。",
+        "figure": "results/errors/svm/07_no_as_go.png"
+      },
+      {
+        "index": 1495,
+        "rel_path": "no/b49caed3_nohash_1.wav",
+        "speaker": "b49caed3",
+        "true": "no",
+        "pred": "go",
+        "confidence": 0.9072603995644016,
+        "true_prob": 0.00026150516742392817,
+        "comment": "no 与 go 的摩擦/爆破段不明显时，谱形接近。",
+        "figure": "results/errors/svm/08_no_as_go.png"
+      },
+      {
+        "index": 1194,
+        "rel_path": "left/f2e59fea_nohash_3.wav",
+        "speaker": "f2e59fea",
+        "true": "left",
+        "pred": "right",
+        "confidence": 0.2604742281958838,
+        "true_prob": 0.0942695045930197,
+        "comment": "最高类概率偏低，属于边界样本，波形可能过短、过弱或含较多噪声。",
+        "figure": "results/errors/svm/09_left_as_right.png"
+      },
+      {
+        "index": 1167,
+        "rel_path": "left/e0c782d5_nohash_1.wav",
+        "speaker": "e0c782d5",
+        "true": "left",
+        "pred": "right",
+        "confidence": 0.8156966499195525,
+        "true_prob": 0.15256076068903493,
+        "comment": "该样本在时频结构上与预测类有相似之处，或存在截断、低音量、背景噪声等异常。",
+        "figure": "results/errors/svm/10_left_as_right.png"
+      },
+      {
+        "index": 2640,
+        "rel_path": "right/9a7c1f83_nohash_1.wav",
+        "speaker": "9a7c1f83",
+        "true": "right",
+        "pred": "left",
+        "confidence": 0.2987191914787517,
+        "true_prob": 0.12720391543911935,
+        "comment": "最高类概率偏低，属于边界样本，波形可能过短、过弱或含较多噪声。",
+        "figure": "results/errors/svm/11_right_as_left.png"
+      },
+      {
+        "index": 2581,
+        "rel_path": "right/837a0f64_nohash_0.wav",
+        "speaker": "837a0f64",
+        "true": "right",
+        "pred": "left",
+        "confidence": 0.7921708252484296,
+        "true_prob": 0.1550696394022124,
+        "comment": "该样本在时频结构上与预测类有相似之处，或存在截断、低音量、背景噪声等异常。",
+        "figure": "results/errors/svm/12_right_as_left.png"
+      }
+    ]
+  },
+  "SmallCNN": {
+    "n_test": 4074,
+    "n_errors": 231,
+    "error_rate": 0.05670103092783505,
+    "top_pairs": [
+      {
+        "model": "SmallCNN",
+        "true": "go",
+        "pred": "no",
+        "count": 16
+      },
+      {
+        "model": "SmallCNN",
+        "true": "no",
+        "pred": "go",
+        "count": 13
+      },
+      {
+        "model": "SmallCNN",
+        "true": "go",
+        "pred": "down",
+        "count": 12
+      },
+      {
+        "model": "SmallCNN",
+        "true": "down",
+        "pred": "go",
+        "count": 11
+      },
+      {
+        "model": "SmallCNN",
+        "true": "up",
+        "pred": "off",
+        "count": 11
+      },
+      {
+        "model": "SmallCNN",
+        "true": "on",
+        "pred": "off",
+        "count": 10
+      },
+      {
+        "model": "SmallCNN",
+        "true": "down",
+        "pred": "no",
+        "count": 9
+      },
+      {
+        "model": "SmallCNN",
+        "true": "no",
+        "pred": "down",
+        "count": 7
+      },
+      {
+        "model": "SmallCNN",
+        "true": "off",
+        "pred": "up",
+        "count": 7
+      },
+      {
+        "model": "SmallCNN",
+        "true": "off",
+        "pred": "on",
+        "count": 7
+      }
+    ],
+    "cases": [
+      {
+        "index": 408,
+        "rel_path": "go/0487ba9b_nohash_0.wav",
+        "speaker": "0487ba9b",
+        "true": "go",
+        "pred": "no",
+        "confidence": 0.27158504724502563,
+        "true_prob": 0.1159634217619896,
+        "comment": "go 与 no 同为后元音、辅音时长较短，低能量或截幅时易混。",
+        "figure": "results/errors/smallcnn/01_go_as_no.png"
+      },
+      {
+        "index": 595,
+        "rel_path": "go/893705bb_nohash_9.wav",
+        "speaker": "893705bb",
+        "true": "go",
+        "pred": "no",
+        "confidence": 0.8614725470542908,
+        "true_prob": 0.12353241443634033,
+        "comment": "go 与 no 同为后元音、辅音时长较短，低能量或截幅时易混。",
+        "figure": "results/errors/smallcnn/02_go_as_no.png"
+      },
+      {
+        "index": 1364,
+        "rel_path": "no/798f702a_nohash_0.wav",
+        "speaker": "798f702a",
+        "true": "no",
+        "pred": "go",
+        "confidence": 0.38519608974456787,
+        "true_prob": 0.06413119286298752,
+        "comment": "no 与 go 的摩擦/爆破段不明显时，谱形接近。",
+        "figure": "results/errors/smallcnn/03_no_as_go.png"
+      },
+      {
+        "index": 1542,
+        "rel_path": "no/ca4d5368_nohash_5.wav",
+        "speaker": "ca4d5368",
+        "true": "no",
+        "pred": "go",
+        "confidence": 0.889696478843689,
+        "true_prob": 0.08420669287443161,
+        "comment": "no 与 go 的摩擦/爆破段不明显时，谱形接近。",
+        "figure": "results/errors/smallcnn/04_no_as_go.png"
+      },
+      {
+        "index": 598,
+        "rel_path": "go/8ea6dec6_nohash_1.wav",
+        "speaker": "8ea6dec6",
+        "true": "go",
+        "pred": "down",
+        "confidence": 0.16557948291301727,
+        "true_prob": 0.09230335056781769,
+        "comment": "最高类概率偏低，属于边界样本，波形可能过短、过弱或含较多噪声。",
+        "figure": "results/errors/smallcnn/05_go_as_down.png"
+      },
+      {
+        "index": 444,
+        "rel_path": "go/1f3bece8_nohash_0.wav",
+        "speaker": "1f3bece8",
+        "true": "go",
+        "pred": "down",
+        "confidence": 0.9425110220909119,
+        "true_prob": 0.05681870877742767,
+        "comment": "模型以较高置信度判错，可能是口音、截幅或指令本身发音接近导致的系统性混淆。",
+        "figure": "results/errors/smallcnn/06_go_as_down.png"
+      },
+      {
+        "index": 205,
+        "rel_path": "down/964c7c9e_nohash_0.wav",
+        "speaker": "964c7c9e",
+        "true": "down",
+        "pred": "go",
+        "confidence": 0.33462125062942505,
+        "true_prob": 0.16688594222068787,
+        "comment": "最高类概率偏低，属于边界样本，波形可能过短、过弱或含较多噪声。",
+        "figure": "results/errors/smallcnn/07_down_as_go.png"
+      },
+      {
+        "index": 119,
+        "rel_path": "down/5e3dde6b_nohash_2.wav",
+        "speaker": "5e3dde6b",
+        "true": "down",
+        "pred": "go",
+        "confidence": 0.7585429549217224,
+        "true_prob": 0.0819927528500557,
+        "comment": "该样本在时频结构上与预测类有相似之处，或存在截断、低音量、背景噪声等异常。",
+        "figure": "results/errors/smallcnn/08_down_as_go.png"
+      },
+      {
+        "index": 3580,
+        "rel_path": "up/d1bf406b_nohash_1.wav",
+        "speaker": "d1bf406b",
+        "true": "up",
+        "pred": "off",
+        "confidence": 0.4301365911960602,
+        "true_prob": 0.21091194450855255,
+        "comment": "up 与 off 都有后元音色彩，短时谱高峰位置可能接近。",
+        "figure": "results/errors/smallcnn/09_up_as_off.png"
+      },
+      {
+        "index": 3567,
+        "rel_path": "up/cfbedff9_nohash_1.wav",
+        "speaker": "cfbedff9",
+        "true": "up",
+        "pred": "off",
+        "confidence": 0.9135527610778809,
+        "true_prob": 0.08485051989555359,
+        "comment": "up 与 off 都有后元音色彩，短时谱高峰位置可能接近。",
+        "figure": "results/errors/smallcnn/10_up_as_off.png"
+      },
+      {
+        "index": 2128,
+        "rel_path": "on/5f01c798_nohash_0.wav",
+        "speaker": "5f01c798",
+        "true": "on",
+        "pred": "off",
+        "confidence": 0.21745094656944275,
+        "true_prob": 0.19081585109233856,
+        "comment": "on/off 共享元音，差别主要在词尾摩擦，弱辅音或噪声下易混。",
+        "figure": "results/errors/smallcnn/11_on_as_off.png"
+      },
+      {
+        "index": 2183,
+        "rel_path": "on/87070229_nohash_2.wav",
+        "speaker": "87070229",
+        "true": "on",
+        "pred": "off",
+        "confidence": 0.9504574537277222,
+        "true_prob": 0.035830967128276825,
+        "comment": "on/off 共享元音，差别主要在词尾摩擦，弱辅音或噪声下易混。",
+        "figure": "results/errors/smallcnn/12_on_as_off.png"
+      }
+    ]
+  }
+}
