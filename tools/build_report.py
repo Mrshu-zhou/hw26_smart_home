@@ -8,7 +8,19 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 ROOT=Path(__file__).resolve().parents[1]
 TEMPLATE=ROOT/'reports'/'课程报告原始模板.docx'
-OUTPUT=ROOT/'reports'/'24001360412_24001360409_智能家居语音指令识别_报告草稿.docx'
+def load_authors():
+    path = ROOT/'reports'/'author.local.json'
+    if path.exists():
+        return json.loads(path.read_text(encoding='utf-8'))
+    return {
+        'member_a_name': '组员甲',
+        'member_a_id': '学号待填',
+        'member_b_name': '组员乙',
+        'member_b_id': '学号待填',
+    }
+
+AUTHORS = load_authors()
+OUTPUT = ROOT/'reports'/f"{AUTHORS['member_a_id']}_{AUTHORS['member_b_id']}_智能家居语音指令识别_报告草稿.docx"
 
 def main():
  d=Document(TEMPLATE)
@@ -54,7 +66,7 @@ def main():
  for p in d.paragraphs:
     for r in p.runs:r.font.color.rgb=RGBColor(0,0,0)
  cover=d.tables[0]
- vals=['基于语音特征的智能家居语音指令识别','26（进阶级，分类）','周俊毅 / 24001360412 / 班级待填','董佳宝 / 24001360409 / 班级待填','Gradio本地录音/上传界面；SVM与小型CNN对照','待成员填写（本稿生成日期：2026-11-24）','实际分工待两位组员确认；不虚构个人完成模块。代码及报告为AI协助生成草稿，需各自理解并修改。']
+ vals=['基于语音特征的智能家居语音指令识别','26（进阶级，分类）',f"{AUTHORS['member_a_name']} / {AUTHORS['member_a_id']} / 班级待填", f"{AUTHORS['member_b_name']} / {AUTHORS['member_b_id']} / 班级待填",'Gradio本地录音/上传界面；SVM与小型CNN对照','待成员填写（本稿生成日期：2026-11-24）','实际分工待两位组员确认；不虚构个人完成模块。代码及报告为AI协助生成草稿，需各自理解并修改。']
  for r,v in zip(cover.rows,vals):r.cells[1].text=v
  table=d.tables[1]
  for row,key,name in [(table.rows[1],'svm','MFCC统计特征+线性SVM (C=10)'),(table.rows[2],'cnn','log-Mel+SmallCNN（28330参数）')]:
@@ -103,7 +115,7 @@ def main():
  # verify zip payload and expected texts
  re=Document(OUTPUT)
  assert len(re.inline_shapes)>=12
- assert '董佳宝' in '\n'.join(c.text for t in re.tables for r in t.rows for c in r.cells)
+ assert AUTHORS['member_b_name'] in '\n'.join(c.text for t in re.tables for r in t.rows for c in r.cells)
  print(OUTPUT, 'images',len(re.inline_shapes),'paragraphs',len(re.paragraphs),'tables',len(re.tables))
 
 if __name__=='__main__':main()

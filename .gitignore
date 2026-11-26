@@ -25,3 +25,9 @@ data/cache/
 
 # Gradio 运行时
 flagged/
+
+# 含个人信息的本地报告与作者信息，不提交
+reports/author.local.json
+reports/*_报告草稿.docx
+reports/*_智能家居语音指令识别.md
+reports/preview/*_报告草稿.pdf
