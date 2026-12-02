@@ -14,10 +14,9 @@
 
 ## 安装（Windows）
 
-在命令提示符或 PowerShell 中执行：
+在项目根目录（解压后的文件夹即可，不要照抄其他电脑上的绝对路径）打开命令提示符或 PowerShell，执行：
 
 ```bat
-cd /d D:\homework\yuyin\hw26_smart_home
 python -m venv .venv
 .venv\Scripts\activate
 python -m pip install -U pip
@@ -38,7 +37,6 @@ pip install -r requirements.txt
 随机种子固定为 **42**。测试集只在评估步骤使用一次，不参与调参。已交付的结果有评估锁；如需从头复现，请将代码复制到新的空项目目录后运行，勿把重新训练后的模型与本次测试指标混用。
 
 ```bat
-cd /d D:\homework\yuyin\hw26_smart_home
 .venv\Scripts\activate
 python run_all.py
 ```
@@ -69,7 +67,6 @@ python -m src.train_cnn --resume
 ## 启动演示（独立网页，不是 Gradio 换肤）
 
 ```bat
-cd /d D:\homework\yuyin\hw26_smart_home
 .venv\Scripts\python.exe app\demo.py
 ```
 
