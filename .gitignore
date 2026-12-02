@@ -31,3 +31,7 @@ reports/author.local.json
 reports/*_报告草稿.docx
 reports/*_智能家居语音指令识别.md
 reports/preview/*_报告草稿.pdf
+
+# 可能含个人信息的报告预览图，不提交
+reports/preview/*.png
+
